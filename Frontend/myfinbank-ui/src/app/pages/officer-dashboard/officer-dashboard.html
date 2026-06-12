@@ -1,0 +1,103 @@
+<nav class="navbar navbar-expand-lg navbar-dark bank-navbar px-4">
+  <a class="navbar-brand fw-bold fs-4">MyFinBank</a>
+
+  <div class="ms-auto d-flex align-items-center gap-3">
+    <span class="text-white">Welcome, {{ name }}</span>
+    <button class="btn btn-light btn-sm" (click)="logout()">Logout</button>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <div class="bank-hero mb-4">
+    <h2 class="fw-bold">Loan Officer Workspace</h2>
+    <p class="mb-0">
+      Review customer vehicle loan applications and forward eligible applications for manager decision.
+    </p>
+  </div>
+
+  <div class="row mb-4">
+    <div class="col-md-4 mb-3">
+      <div class="stat-card p-3">
+        <h6>Total Applications</h6>
+        <h3>{{ stats.totalLoans }}</h3>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <div class="stat-card p-3">
+        <h6>Pending</h6>
+        <h3>{{ stats.pendingLoans }}</h3>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <div class="stat-card p-3">
+        <h6>Under Review</h6>
+        <h3>{{ stats.underReviewLoans }}</h3>
+      </div>
+    </div>
+  </div>
+
+  <div class="bank-card p-4">
+    <h4 class="section-title">Loan Applications</h4>
+    <p class="sub-title">Pending and abeyance applications can be moved to under review.</p>
+
+    <div *ngIf="successMessage" class="alert alert-success">
+      {{ successMessage }}
+    </div>
+
+    <div *ngIf="errorMessage" class="alert alert-danger">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="loans.length === 0 && !errorMessage" class="alert alert-info">
+      No loan applications found.
+    </div>
+
+    <div class="table-responsive" *ngIf="loans.length > 0">
+      <table class="table table-bordered table-hover mt-3">
+        <thead>
+          <tr>
+            <th>Loan ID</th>
+            <th>Customer</th>
+            <th>Vehicle</th>
+            <th>Loan Amount</th>
+            <th>EMI</th>
+            <th>Status</th>
+            <th>Review</th>
+            <th>History</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let loan of loans">
+            <td>{{ loan.id }}</td>
+            <td>{{ loan.customerName }}</td>
+            <td>{{ loan.vehicleName }}</td>
+            <td>₹{{ loan.loanAmount }}</td>
+            <td>₹{{ loan.emi }}</td>
+            <td>
+              <span class="badge" [ngClass]="getStatusClass(loan.status)">
+                {{ loan.status }}
+              </span>
+            </td>
+            <td>
+              <button
+                class="btn btn-sm btn-primary"
+                [disabled]="loan.status !== 'PENDING' && loan.status !== 'ABEYANCE'"
+                (click)="markUnderReview(loan.id)"
+              >
+                Mark Under Review
+              </button>
+            </td>
+            <td>
+              <button class="btn btn-sm btn-outline-primary" (click)="viewHistory(loan.id)">
+                History
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

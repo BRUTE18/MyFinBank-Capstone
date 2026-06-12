@@ -1,0 +1,68 @@
+<div class="auth-bg d-flex align-items-center justify-content-center">
+  <div class="card auth-card shadow p-4">
+    <div class="text-center mb-4">
+      <h2 class="fw-bold text-primary">MyFinBank</h2>
+      <p class="text-muted mb-0">Vehicle Financing & Loan Lifecycle Portal</p>
+    </div>
+
+    <div *ngIf="errorMessage" class="alert alert-danger">
+      {{ errorMessage }}
+    </div>
+
+    <form #loginForm="ngForm" (ngSubmit)="login()">
+      <div class="mb-3">
+        <label class="form-label">Email Address</label>
+        <input
+          type="email"
+          class="form-control"
+          [(ngModel)]="email"
+          name="email"
+          #emailField="ngModel"
+          required
+          email
+          placeholder="Enter your email"
+        />
+
+        <small class="text-danger" *ngIf="emailField.invalid && emailField.touched">
+          Valid email is required.
+        </small>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input
+          type="password"
+          class="form-control"
+          [(ngModel)]="password"
+          name="password"
+          #passwordField="ngModel"
+          required
+          minlength="6"
+          maxlength="20"
+          placeholder="Enter your password"
+        />
+
+        <small class="text-danger" *ngIf="passwordField.errors?.['required'] && passwordField.touched">
+          Password is required.
+        </small>
+
+        <small class="text-danger" *ngIf="passwordField.errors?.['minlength'] && passwordField.touched">
+          Password must be at least 6 characters.
+        </small>
+
+        <small class="text-danger" *ngIf="passwordField.errors?.['maxlength'] && passwordField.touched">
+          Password cannot exceed 20 characters.
+        </small>
+      </div>
+
+      <button class="btn btn-primary w-100 mt-2" type="submit" [disabled]="loginForm.invalid">
+        Login
+      </button>
+    </form>
+
+    <p class="text-center mt-3 mb-0">
+      New customer?
+      <a routerLink="/register" class="text-primary fw-semibold">Create account</a>
+    </p>
+  </div>
+</div>

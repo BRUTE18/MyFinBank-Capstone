@@ -1,0 +1,43 @@
+<nav class="navbar navbar-expand-lg navbar-dark bank-navbar px-4">
+  <a class="navbar-brand fw-bold fs-4">MyFinBank</a>
+
+  <div class="ms-auto d-flex align-items-center gap-3">
+    <span class="text-white">Welcome, {{ name }}</span>
+    <button class="btn btn-light btn-sm" (click)="logout()">Logout</button>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <div class="bank-hero mb-4">
+    <h2 class="fw-bold">Customer Loan Portal</h2>
+    <p class="mb-0">
+      Apply for vehicle finance, view EMI calculations, and track your loan lifecycle in real time.
+    </p>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-4">
+      <div class="action-card p-4">
+        <h4>Apply Vehicle Loan</h4>
+        <p class="sub-title mt-3">
+          Submit vehicle details, loan amount, and tenure. EMI will be calculated automatically.
+        </p>
+        <button class="btn btn-primary mt-3" (click)="goToApplyLoan()">
+          Apply Loan
+        </button>
+      </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+      <div class="action-card p-4">
+        <h4>Track My Loans</h4>
+        <p class="sub-title mt-3">
+          View loan status, EMI details, approval history, and manager decisions.
+        </p>
+        <button class="btn btn-success mt-3" (click)="goToMyLoans()">
+          View My Loans
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

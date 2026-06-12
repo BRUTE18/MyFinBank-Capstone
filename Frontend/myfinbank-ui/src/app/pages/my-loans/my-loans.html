@@ -1,0 +1,63 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary px-4">
+  <a class="navbar-brand fw-bold">MyFinBank</a>
+
+  <div class="ms-auto d-flex gap-2">
+    <button class="btn btn-light btn-sm" (click)="backToDashboard()">Dashboard</button>
+    <button class="btn btn-outline-light btn-sm" (click)="logout()">Logout</button>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <div class="card shadow p-4">
+    <h3>My Loan Applications</h3>
+    <p class="text-muted">Track your vehicle loan status and EMI details.</p>
+
+    <div *ngIf="errorMessage" class="alert alert-danger">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="loans.length === 0 && !errorMessage" class="alert alert-info">
+      No loan applications found.
+    </div>
+
+    <div class="table-responsive" *ngIf="loans.length > 0">
+      <table class="table table-bordered table-hover mt-3">
+        <thead class="table-primary">
+          <tr>
+            <th>Loan ID</th>
+            <th>Vehicle</th>
+            <th>Vehicle Price</th>
+            <th>Loan Amount</th>
+            <th>Tenure</th>
+            <th>EMI</th>
+            <th>Status</th>
+            <th>Applied At</th>
+            <th>History</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let loan of loans">
+            <td>{{ loan.id }}</td>
+            <td>{{ loan.vehicleName }}</td>
+            <td>₹{{ loan.vehiclePrice }}</td>
+            <td>₹{{ loan.loanAmount }}</td>
+            <td>{{ loan.tenureMonths }} months</td>
+            <td>₹{{ loan.emi }}</td>
+            <td>
+              <span class="badge" [ngClass]="getStatusClass(loan.status)">
+                {{ loan.status }}
+              </span>
+            </td>
+            <td>{{ loan.appliedAt | date: 'medium' }}</td>
+            <td>
+              <button class="btn btn-sm btn-outline-primary" (click)="viewHistory(loan.id)">
+                View History
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

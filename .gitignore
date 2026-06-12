@@ -1,0 +1,17 @@
+# Angular
+node_modules/
+dist/
+
+# Spring Boot
+target/
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# VS Code
+.vscode/
+
+# Mac
+.DS_Store

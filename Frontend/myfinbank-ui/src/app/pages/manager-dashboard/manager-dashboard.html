@@ -1,0 +1,151 @@
+<nav class="navbar navbar-expand-lg navbar-dark bank-navbar px-4">
+  <a class="navbar-brand fw-bold fs-4">MyFinBank</a>
+
+  <div class="ms-auto d-flex align-items-center gap-3">
+    <span class="text-white">Welcome, {{ name }}</span>
+    <button class="btn btn-light btn-sm" (click)="logout()">Logout</button>
+  </div>
+</nav>
+
+<div class="container mt-4">
+
+  <div class="bank-hero mb-4">
+    <h2 class="fw-bold">Manager Approval Center</h2>
+    <p class="mb-0">
+      Final authority for vehicle loan approvals, rejections and abeyance decisions.
+    </p>
+  </div>
+
+  <div class="row mb-4">
+    <div class="col-md-3 mb-3">
+      <div class="stat-card p-3">
+        <h6>Total Loans</h6>
+        <h3>{{ stats.totalLoans }}</h3>
+      </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+      <div class="stat-card p-3">
+        <h6>Under Review</h6>
+        <h3>{{ stats.underReviewLoans }}</h3>
+      </div>
+    </div>
+
+    <div class="col-md-2 mb-3">
+      <div class="stat-card p-3">
+        <h6>Approved</h6>
+        <h3>{{ stats.approvedLoans }}</h3>
+      </div>
+    </div>
+
+    <div class="col-md-2 mb-3">
+      <div class="stat-card p-3">
+        <h6>Rejected</h6>
+        <h3>{{ stats.rejectedLoans }}</h3>
+      </div>
+    </div>
+
+    <div class="col-md-2 mb-3">
+      <div class="stat-card p-3">
+        <h6>Abeyance</h6>
+        <h3>{{ stats.abeyanceLoans }}</h3>
+      </div>
+    </div>
+  </div>
+
+  <div class="bank-card p-4">
+
+    <h4 class="section-title">Loan Decision Queue</h4>
+    <p class="sub-title">
+      Only applications under review can be approved, rejected or placed in abeyance.
+    </p>
+
+    <div *ngIf="successMessage" class="alert alert-success">
+      {{ successMessage }}
+    </div>
+
+    <div *ngIf="errorMessage" class="alert alert-danger">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="loans.length === 0 && !errorMessage" class="alert alert-info">
+      No loan applications available.
+    </div>
+
+    <div class="table-responsive" *ngIf="loans.length > 0">
+
+      <table class="table table-bordered table-hover mt-3">
+
+        <thead>
+          <tr>
+            <th>Loan ID</th>
+            <th>Customer</th>
+            <th>Vehicle</th>
+            <th>Loan Amount</th>
+            <th>EMI</th>
+            <th>Status</th>
+            <th>Decision</th>
+            <th>History</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let loan of loans">
+
+            <td>{{ loan.id }}</td>
+            <td>{{ loan.customerName }}</td>
+            <td>{{ loan.vehicleName }}</td>
+            <td>₹{{ loan.loanAmount }}</td>
+            <td>₹{{ loan.emi }}</td>
+
+            <td>
+              <span class="badge" [ngClass]="getStatusClass(loan.status)">
+                {{ loan.status }}
+              </span>
+            </td>
+
+            <td>
+              <div class="d-flex flex-wrap gap-2">
+
+                <button
+                  class="btn btn-success btn-sm"
+                  [disabled]="loan.status !== 'UNDER_REVIEW'"
+                  (click)="updateStatus(loan.id,'APPROVED')">
+                  Approve
+                </button>
+
+                <button
+                  class="btn btn-danger btn-sm"
+                  [disabled]="loan.status !== 'UNDER_REVIEW'"
+                  (click)="updateStatus(loan.id,'REJECTED')">
+                  Reject
+                </button>
+
+                <button
+                  class="btn btn-secondary btn-sm"
+                  [disabled]="loan.status !== 'UNDER_REVIEW'"
+                  (click)="updateStatus(loan.id,'ABEYANCE')">
+                  Abeyance
+                </button>
+
+              </div>
+            </td>
+
+            <td>
+              <button
+                class="btn btn-outline-primary btn-sm"
+                (click)="viewHistory(loan.id)">
+                History
+              </button>
+            </td>
+
+          </tr>
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>

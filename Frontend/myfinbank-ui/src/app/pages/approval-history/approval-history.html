@@ -1,0 +1,53 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary px-4">
+  <a class="navbar-brand fw-bold">MyFinBank</a>
+
+  <div class="ms-auto d-flex gap-2">
+    <button class="btn btn-light btn-sm" (click)="goBack()">Back</button>
+    <button class="btn btn-outline-light btn-sm" (click)="logout()">Logout</button>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <div class="card shadow p-4">
+    <h3>Approval History</h3>
+    <p class="text-muted">Complete workflow history for Loan ID: {{ loanId }}</p>
+
+    <div *ngIf="errorMessage" class="alert alert-danger">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="historyList.length === 0 && !errorMessage" class="alert alert-info">
+      No approval history found yet. Current loan status is still pending.
+    </div>
+
+    <div class="table-responsive" *ngIf="historyList.length > 0">
+      <table class="table table-bordered table-hover mt-3">
+        <thead class="table-primary">
+          <tr>
+            <th>History ID</th>
+            <th>Action</th>
+            <th>Remarks</th>
+            <th>Performed By</th>
+            <th>Role</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let history of historyList">
+            <td>{{ history.id }}</td>
+            <td>
+              <span class="badge" [ngClass]="getActionClass(history.action)">
+                {{ history.action }}
+              </span>
+            </td>
+            <td>{{ history.remarks || 'No remarks' }}</td>
+            <td>{{ history.performedByName }}</td>
+            <td>{{ history.performedByRole }}</td>
+            <td>{{ history.actionDate | date: 'medium' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

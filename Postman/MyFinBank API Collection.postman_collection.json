@@ -1,0 +1,358 @@
+{
+  "info": {
+    "_postman_id": "a4ccbc3a-76c4-4724-a2b5-a547af759190",
+    "name": "MyFinBank API Collection",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "55335404",
+    "_collection_link": "https://go.postman.co/collection/55335404-a4ccbc3a-76c4-4724-a2b5-a547af759190?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Register Customer",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test Customer\",\n  \"email\": \"testcustomer@gmail.com\",\n  \"password\": \"123456\",\n  \"role\": \"CUSTOMER\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/auth/register",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "auth",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login Customer",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "http://localhost:8080/api/loans/my-loans",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"utkarsh@gmail.com\",\n  \"password\": \"123456\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Apply Vehicle Loan",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ0ZXN0Y3VzdG9tZXJAZ21haWwuY29tIiwicm9sZSI6IkNVU1RPTUVSIiwibmFtZSI6IlRlc3QgQ3VzdG9tZXIiLCJpYXQiOjE3ODExNzc5ODUsImV4cCI6MTc4MTE5NTk4NX0.2WtUKi5hHTkKK0pDmKDj2dH3NiSSuOHM3prznCKRASoGLIWF8dE720hNDMWF6-MP",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"vehicleName\": \"Honda Activa\",\n  \"vehiclePrice\": 95000,\n  \"loanAmount\": 80000,\n  \"tenureMonths\": 24,\n  \"customerId\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/loans/apply",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "loans",
+            "apply"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get My Loans",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ1dGthcnNoQGdtYWlsLmNvbSIsInJvbGUiOiJDVVNUT01FUiIsIm5hbWUiOiJVdGthcnNoIFJhaiIsImlhdCI6MTc4MTE3OTE3MCwiZXhwIjoxNzgxMTk3MTcwfQ.Hcggb2vBqQLxLJffr8JSG8ffl-6nvugHzGa9AhfOSh_BVUzedbHqTSo72h49rrLY",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"officer@myfinbank.com\",\n  \"password\": \"123456\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/loans/my-loans",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "loans",
+            "my-loans"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Loan officer login",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"officer@myfinbank.com\",\n  \"password\": \"123456\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "manager login",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"manager@myfinbank.com\",\n  \"password\": \"123456\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Loans",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJvZmZpY2VyQG15ZmluYmFuay5jb20iLCJyb2xlIjoiTE9BTl9PRkZJQ0VSIiwibmFtZSI6IkxvYW4gT2ZmaWNlciIsImlhdCI6MTc4MTE4MDU1NCwiZXhwIjoxNzgxMTk4NTU0fQ.RiHUEgs_a-CFnuUGORpmUuP5CzwmjV5qdP0O2hy_gboBdaB7EMOLYPGd4dHeC_NN",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/loans",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "loans"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Loan Status",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJvZmZpY2VyQG15ZmluYmFuay5jb20iLCJyb2xlIjoiTE9BTl9PRkZJQ0VSIiwibmFtZSI6IkxvYW4gT2ZmaWNlciIsImlhdCI6MTc4MTE4MDU1NCwiZXhwIjoxNzgxMTk4NTU0fQ.RiHUEgs_a-CFnuUGORpmUuP5CzwmjV5qdP0O2hy_gboBdaB7EMOLYPGd4dHeC_NN",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"loanId\": 1,\n  \"performedBy\": 2,\n  \"action\": \"UNDER_REVIEW\",\n  \"remarks\": \"Application reviewed\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/approvals/status",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "approvals",
+            "status"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Approval History",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJvZmZpY2VyQG15ZmluYmFuay5jb20iLCJyb2xlIjoiTE9BTl9PRkZJQ0VSIiwibmFtZSI6IkxvYW4gT2ZmaWNlciIsImlhdCI6MTc4MTE4MDU1NCwiZXhwIjoxNzgxMTk4NTU0fQ.RiHUEgs_a-CFnuUGORpmUuP5CzwmjV5qdP0O2hy_gboBdaB7EMOLYPGd4dHeC_NN",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/approvals/history/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "approvals",
+            "history",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Dashboard Statistics",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJvZmZpY2VyQG15ZmluYmFuay5jb20iLCJyb2xlIjoiTE9BTl9PRkZJQ0VSIiwibmFtZSI6IkxvYW4gT2ZmaWNlciIsImlhdCI6MTc4MTE4MDU1NCwiZXhwIjoxNzgxMTk4NTU0fQ.RiHUEgs_a-CFnuUGORpmUuP5CzwmjV5qdP0O2hy_gboBdaB7EMOLYPGd4dHeC_NN",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/dashboard/stats",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "dashboard",
+            "stats"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
