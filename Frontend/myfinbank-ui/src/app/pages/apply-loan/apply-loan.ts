@@ -66,7 +66,13 @@ export class ApplyLoan {
       },
       error: (error) => {
         console.log(error);
-        this.errorMessage = 'Loan application failed. Please try again.';
+
+        this.errorMessage =
+          error.error?.message ||
+          error.error?.error ||
+          error.error ||
+          'Loan application failed. Please try again.';
+
         this.successMessage = '';
         this.isSubmitting = false;
         this.cdr.detectChanges();

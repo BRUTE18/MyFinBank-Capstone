@@ -30,19 +30,31 @@ public class AuthServiceImpl implements AuthService {
     public AuthResponse register(RegisterRequest request) {
 
         if (userRepository.existsByEmail(request.getEmail())) {
-            return new AuthResponse("Email already registered");
+            throw new RuntimeException("Email already registered");
+        }
+
+        Role selectedRole;
+
+        if (request.getRole() == null || request.getRole().isBlank()) {
+            selectedRole = Role.CUSTOMER;
+        } else {
+            selectedRole = Role.valueOf(request.getRole().toUpperCase());
+        }
+
+        if (selectedRole == Role.MANAGER && userRepository.existsByRole(Role.MANAGER)) {
+            throw new RuntimeException("Manager account already exists. Only one manager is allowed.");
+        }
+
+        if (selectedRole == Role.LOAN_OFFICER && userRepository.existsByRole(Role.LOAN_OFFICER)) {
+            throw new RuntimeException("Loan officer account already exists. Only one loan officer is allowed.");
         }
 
         User user = new User();
         user.setName(request.getName());
         user.setEmail(request.getEmail());
         user.setPassword(passwordEncoder.encode(request.getPassword()));
-
-        if (request.getRole() == null || request.getRole().isBlank()) {
-            user.setRole(Role.CUSTOMER);
-        } else {
-            user.setRole(Role.valueOf(request.getRole().toUpperCase()));
-        }
+        user.setAnnualIncome(request.getAnnualIncome());
+        user.setRole(selectedRole);
 
         userRepository.save(user);
 
@@ -67,5 +79,10 @@ public class AuthServiceImpl implements AuthService {
                 user.getName(),
                 user.getEmail()
         );
+    }
+
+    @Override
+    public boolean emailExists(String email) {
+        return userRepository.findByEmail(email).isPresent();
     }
 }

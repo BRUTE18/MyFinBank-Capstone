@@ -32,6 +32,17 @@ public class LoanApplicationServiceImpl implements LoanApplicationService {
         User customer = userRepository.findByEmail(loggedInEmail)
                 .orElseThrow(() -> new RuntimeException("Logged in customer not found"));
 
+        if (customer.getAnnualIncome() == null ||
+                customer.getAnnualIncome().compareTo(new BigDecimal("300000")) < 0) {
+            throw new RuntimeException("Annual income must be at least 3 LPA to apply for loan");
+        }
+
+        long existingLoans = loanRepository.countByCustomerId(customer.getId());
+
+        if (existingLoans >= 2) {
+            throw new RuntimeException("You already have 2 loans. You cannot apply for a 3rd loan");
+        }
+
         BigDecimal interestRate = new BigDecimal("9.5");
 
         BigDecimal emi = calculateEmi(

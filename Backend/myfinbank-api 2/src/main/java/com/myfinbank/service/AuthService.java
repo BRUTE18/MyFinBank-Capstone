@@ -10,4 +10,6 @@ public interface AuthService {
     AuthResponse register(RegisterRequest request);
 
     LoginResponse login(LoginRequest request);
+
+    boolean emailExists(String email);
 }

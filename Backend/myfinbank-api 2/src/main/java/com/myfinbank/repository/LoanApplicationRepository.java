@@ -11,5 +11,7 @@ public interface LoanApplicationRepository extends JpaRepository<LoanApplication
 
     List<LoanApplication> findByCustomerId(Long customerId);
 
+    long countByCustomerId(Long customerId);
+
     long countByStatus(LoanStatus status);
 }

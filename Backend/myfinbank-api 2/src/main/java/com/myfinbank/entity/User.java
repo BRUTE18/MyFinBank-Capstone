@@ -1,5 +1,6 @@
 package com.myfinbank.entity;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 import jakarta.persistence.*;
@@ -26,6 +27,8 @@ public class User {
     @Size(min = 6)
     private String password;
 
+    private BigDecimal annualIncome;
+
     @Enumerated(EnumType.STRING)
     private Role role;
 
@@ -35,11 +38,12 @@ public class User {
         this.createdAt = LocalDateTime.now();
     }
 
-    public User(Long id, String name, String email, String password, Role role, LocalDateTime createdAt) {
+    public User(Long id, String name, String email, String password, BigDecimal annualIncome, Role role, LocalDateTime createdAt) {
         this.id = id;
         this.name = name;
         this.email = email;
         this.password = password;
+        this.annualIncome = annualIncome;
         this.role = role;
         this.createdAt = createdAt;
     }
@@ -60,20 +64,28 @@ public class User {
         this.name = name;
     }
 
-    public String getEmail() {
-        return email;
+	public String getEmail() {
+		return email;
+	}
+
+	public void setEmail(String email) {
+		this.email = email;
+	}
+	
+	public String getPassword() {
+		return password;
+	}
+
+	public void setPassword(String password) {
+		this.password = password;
+	}
+
+    public BigDecimal getAnnualIncome() {
+        return annualIncome;
     }
 
-    public void setEmail(String email) {
-        this.email = email;
-    }
-    
-    public String getPassword() {
-        return password;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
+    public void setAnnualIncome(BigDecimal annualIncome) {
+        this.annualIncome = annualIncome;
     }
     
     public Role getRole() {

@@ -44,6 +44,7 @@
       <div class="mb-3">
         <label class="form-label">Email Address</label>
         <input
+          (blur)="checkEmailExists()"
           type="email"
           class="form-control"
           [(ngModel)]="email"
@@ -57,7 +58,36 @@
         <small class="text-danger" *ngIf="emailField.invalid && emailField.touched">
           Valid email is required.
         </small>
+        <small class="text-danger" *ngIf="emailExists">
+            Email already registered.
+        </small>
       </div>
+
+            <div class="mb-3">
+        <label class="form-label">Annual Income</label>
+        <input
+            type="number"
+            class="form-control"
+            [(ngModel)]="annualIncome"
+            name="annualIncome"
+            #incomeField="ngModel"
+            required
+            min="1"
+            placeholder="Enter annual income"
+        />
+
+        <small class="text-danger" *ngIf="incomeField.errors?.['required'] && incomeField.touched">
+            Annual income is required.
+        </small>
+
+        <small class="text-danger" *ngIf="incomeField.errors?.['min'] && incomeField.touched">
+            Annual income must be greater than 0.
+        </small>
+
+        <small class="text-muted">
+            Minimum ₹3,00,000 annual income required to apply for loan.
+        </small>
+        </div>
 
       <div class="mb-3">
         <label class="form-label">Password</label>
@@ -105,8 +135,12 @@
         </small>
       </div>
 
-      <button class="btn btn-primary w-100 mt-2" type="submit" [disabled]="registerForm.invalid">
-        Register
+      <button
+        class="btn btn-primary w-100 mt-2"
+        type="submit"
+        [disabled]="registerForm.invalid || isSubmitting || emailExists"
+        >
+        {{ isSubmitting ? 'Registering...' : 'Register' }}
       </button>
     </form>
 

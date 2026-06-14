@@ -7,6 +7,7 @@ export interface RegisterRequest {
   email: string;
   password: string;
   role: string;
+  annualIncome: number | null;
 }
 
 export interface LoginRequest {
@@ -62,5 +63,11 @@ export class Auth {
 
   logout(): void {
     localStorage.clear();
+  }
+
+  checkEmail(email: string): Observable<boolean> {
+    return this.http.get<boolean>(
+      `${this.baseUrl}/check-email?email=${email}`
+    );
   }
 }
